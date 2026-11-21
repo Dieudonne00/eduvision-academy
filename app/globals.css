@@ -1173,7 +1173,3 @@ select { appearance: auto; }
 .folder-block-title { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; margin: 0 0 .7rem; color: var(--ink); }
 .folder-block-title small { font-weight: 600; color: var(--muted); font-size: .82rem; }
 .folder-add { margin-top: 10px; }
-.mobile-who { padding: .2rem .25rem .4rem; font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
-.mobile-who strong { color: var(--ink); }
-.mobile-panel form { display: block; }
-.mobile-logout { width: 100%; }
