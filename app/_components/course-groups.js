@@ -1,15 +1,11 @@
-import CourseCard from "./course-card";
+import FolderCard from "./folder-card";
+import { groupIntoFolders } from "@/lib/folders";
 
-// Courses grouped by category, in the order they first appear (courses come sorted by position).
+// The course list shows folders (English, Languages, Skills…); each one opens to show its courses.
 export default function CourseGroups({ courses }) {
-  const groups = [...new Set(courses.map((c) => c.category || "Courses"))];
-
-  return groups.map((group) => (
-    <div key={group} className="course-group">
-      <h3 className="group-title">{group}</h3>
-      <div className="course-grid">
-        {courses.filter((c) => (c.category || "Courses") === group).map((c) => <CourseCard key={c.slug} course={c} />)}
-      </div>
+  return (
+    <div className="course-grid">
+      {groupIntoFolders(courses).map((f) => <FolderCard key={f.slug} folder={f} />)}
     </div>
-  ));
+  );
 }

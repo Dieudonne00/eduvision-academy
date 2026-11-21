@@ -6,7 +6,7 @@ import SubmitButton from "./submit-button";
 import { createCourse, updateCourse } from "./actions";
 
 // Course title, description, thumbnail and price. Used on the New course page and to edit a course.
-export default function CourseForm({ course }) {
+export default function CourseForm({ course, folders = [] }) {
   const editing = Boolean(course);
   const [uploading, setUploading] = useState(false);
 
@@ -30,6 +30,13 @@ export default function CourseForm({ course }) {
             Description
             <textarea name="description" rows={4} defaultValue={course?.description}
               placeholder="What will students learn in this course?" />
+          </label>
+          <label>
+            <span>Folder <span className="hint">(pick one or type a new name, e.g. English)</span></span>
+            <input name="category" list="course-folders" defaultValue={course?.category || ""} placeholder="e.g. English" autoComplete="off" />
+            <datalist id="course-folders">
+              {folders.map((f) => <option key={f} value={f} />)}
+            </datalist>
           </label>
           <label>
             Price (RWF)

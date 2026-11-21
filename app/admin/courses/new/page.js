@@ -1,11 +1,14 @@
 import Link from "next/link";
 import CourseForm from "../../course-form";
 import Flash from "../../flash";
+import { folderNames } from "../folder-names";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "New course" };
 
 export default async function NewCoursePage({ searchParams }) {
   const flash = await searchParams;
+  const folders = await folderNames(await createClient());
 
   return (
     <>
@@ -24,7 +27,7 @@ export default async function NewCoursePage({ searchParams }) {
       <Flash saved={flash.saved} error={flash.error} />
 
       <section className="admin-card">
-        <CourseForm />
+        <CourseForm folders={folders} />
       </section>
     </>
   );

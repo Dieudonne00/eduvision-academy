@@ -130,6 +130,7 @@ function courseFields(formData) {
     fields: {
       title: text(formData, "title"),
       description: text(formData, "description"),
+      category: text(formData, "category").replace(/\s+/g, " ") || null,
       cover_url: text(formData, "cover_url") || null,
       price,
     },

@@ -27,7 +27,8 @@ const reasons = [
 
 export default async function Home() {
   const courses = await getPublishedCourses();
-  const languages = courses.filter((c) => c.category === "Languages").length;
+  // English has its own folder; the Languages folder holds the others
+  const languages = courses.filter((c) => c.category === "Languages").length + (courses.some((c) => c.category === "English") ? 1 : 0);
 
   return (
     <main>

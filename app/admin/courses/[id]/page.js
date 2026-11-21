@@ -6,6 +6,7 @@ import { deleteCourse, moveChapter, deleteChapter } from "../../actions";
 import Flash from "../../flash";
 import DeleteButton from "../../delete-button";
 import CourseForm from "../../course-form";
+import { folderNames } from "../folder-names";
 import ChapterForm from "../../chapter-form";
 import { createQuiz } from "../../quiz-actions";
 
@@ -34,7 +35,7 @@ export default async function AdminCoursePage({ params, searchParams }) {
   const supabase = await createClient();
   const { data: course } = await supabase
     .from("courses")
-    .select(`id, slug, title, description, cover_url, price, currency, published,
+    .select(`id, slug, title, description, category, cover_url, price, currency, published,
              modules (position, lessons (id, title, kind, position, lesson_media (youtube_id, audio_path)))`)
     .eq("id", id)
     .maybeSingle();
@@ -46,6 +47,7 @@ export default async function AdminCoursePage({ params, searchParams }) {
     .eq("course_id", id)
     .order("position");
   const quizzes = quizRows || [];
+  const folders = await folderNames(supabase);
   const exam = quizzes.find((q) => q.kind === "exam");
 
   const chapters = [...(course.modules || [])]
@@ -73,7 +75,7 @@ export default async function AdminCoursePage({ params, searchParams }) {
 
       <section className="admin-card">
         <h2><span className="step-badge">1</span> Course</h2>
-        <CourseForm course={course} />
+        <CourseForm course={course} folders={folders} />
       </section>
 
       <section className="admin-card" id="chapters">

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Icon from "./icon";
 import { formatPrice } from "@/lib/courses";
 
-export default function CourseCard({ course }) {
+export default function CourseCard({ course, inFolder = false }) {
   const price = formatPrice(course.price, course.currency);
   const comingSoon = course.chapterCount === 0;
 
@@ -14,7 +14,7 @@ export default function CourseCard({ course }) {
         {course.cover_url
           ? <Image src={course.cover_url} alt="" fill sizes="(max-width: 700px) 100vw, 380px" />
           : <span className="placeholder-icon"><Icon name={course.icon} size={44} strokeWidth={1.5} /></span>}
-        {course.category && <span className="thumb-tag">{course.category}</span>}
+        {course.category && !inFolder && <span className="thumb-tag">{course.category}</span>}
         {comingSoon && <span className="soon-tag">Coming soon</span>}
       </div>
       <h3><Link href={`/courses/${course.slug}`} className="stretched">{course.title}</Link></h3>

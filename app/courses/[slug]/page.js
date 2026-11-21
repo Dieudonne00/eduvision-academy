@@ -6,6 +6,7 @@ import { getCourseOutline, formatPrice } from "@/lib/courses";
 import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { site } from "@/lib/site";
+import { folderName, folderSlug } from "@/lib/folders";
 
 export async function generateMetadata({ params }) {
   const course = await getCourseOutline((await params).slug);
@@ -39,7 +40,7 @@ export default async function CoursePage({ params }) {
       <section className={`course-hero accent-${course.accent}`}>
         <div className="container course-hero-grid">
           <div>
-            <Link href="/courses" className="back-link light"><span aria-hidden="true">←</span> All courses</Link>
+            <Link href={`/courses/folder/${folderSlug(folderName(course))}`} className="back-link light"><span aria-hidden="true">←</span> {folderName(course)}</Link>
             {course.category && <span className="course-hero-cat">{course.category}</span>}
             <h1>{course.title}</h1>
             <p className="lead">{course.summary}</p>
