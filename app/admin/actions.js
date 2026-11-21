@@ -77,6 +77,26 @@ export async function reviewPayment(formData) {
   back(returnTo, error ? { error: error.message } : { saved: approve ? "approved" : "rejected" });
 }
 
+// Fill in or correct what was actually received (transaction ID, phone, amount, note)
+export async function updatePaymentDetails(formData) {
+  const returnTo = text(formData, "return_to") || "/admin/payments";
+  const amountRaw = text(formData, "amount").replace(/[\s,]/g, "");
+  const amount = amountRaw === "" ? null : Number(amountRaw);
+  if (amount !== null && (!Number.isFinite(amount) || amount < 0)) back(returnTo, { error: "The amount must be a number." });
+
+  const supabase = await adminClient();
+  const { error } = await supabase.rpc("update_payment_details", {
+    p_payment_id: text(formData, "payment_id"),
+    p_transaction_id: text(formData, "transaction_id"),
+    p_payer_phone: text(formData, "payer_phone"),
+    p_amount: amount,
+    p_admin_note: text(formData, "admin_note"),
+  });
+
+  refresh();
+  back(returnTo, error ? { error: error.message } : { saved: "payment-details" });
+}
+
 // ── Settings ────────────────────────────────────────────────
 
 export async function saveSettings(formData) {

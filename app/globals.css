@@ -679,6 +679,13 @@ select { appearance: auto; }
 .pay-details dd small { display: block; color: var(--muted); font-weight: 500; }
 .txid { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .03em; }
 .pay-review { padding-top: 12px; border-top: 1px dashed var(--line); }
+.edit-pay { margin: 0 0 12px; }
+.edit-pay summary { cursor: pointer; font-weight: 700; font-size: .88rem; color: var(--teal); list-style: none; }
+.edit-pay summary::-webkit-details-marker { display: none; }
+.edit-pay-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--tint); }
+.edit-pay-form .wide { grid-column: 1 / -1; }
+@media (max-width: 760px) { .edit-pay-form { grid-template-columns: 1fr; } }
+.paid-btn { width: 100%; font-size: 1.05rem; }
 .pay-buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
 .pay-buttons form { display: contents; }
 .btn-approve { background: var(--success); color: #fff; }

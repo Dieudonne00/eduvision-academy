@@ -75,8 +75,8 @@ export default async function CheckoutPage({ params, searchParams }) {
         <div>
           <h3>We&apos;re checking your payment</h3>
           <p>
-            Transaction <strong>{payment.transaction_id}</strong> · {formatPrice(payment.amount, payment.currency)}.
-            Your course unlocks as soon as we confirm it, usually within a few hours.
+            We received your payment notice for <strong>{formatPrice(payment.amount, payment.currency)}</strong>.
+            Your course unlocks as soon as we see it in our MoMo account, usually within a few hours.
           </p>
         </div>
       </div>
@@ -143,11 +143,11 @@ export default async function CheckoutPage({ params, searchParams }) {
           {settings.payment_note && <p className="small muted">{settings.payment_note}</p>}
         </div>
 
-        <h2 className="checkout-step"><span>2</span> Confirm your payment</h2>
+        <h2 className="checkout-step"><span>2</span> Tell us you&apos;ve paid</h2>
         <p className="muted small">
-          After paying you&apos;ll get an SMS from MoMo with a <strong>transaction ID</strong>. Enter it here and we&apos;ll unlock your course.
+          When MoMo confirms your payment, click the button below. We&apos;ll check it in our MoMo account and unlock your course.
         </p>
-        <PaymentForm courseId={course.id} slug={course.slug} defaultPhone={profile?.phone || ""} />
+        <PaymentForm courseId={course.id} slug={course.slug} total={formatPrice(total, course.currency)} />
 
         <p className="small muted help-line">
           Need help? <a href={`${site.whatsappHref}?text=${whatsappText}`} target="_blank" rel="noopener">WhatsApp us</a> or call {site.phone}.

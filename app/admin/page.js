@@ -67,7 +67,7 @@ export default async function AdminOverview() {
               <li key={p.id}>
                 <div>
                   <strong>{p.profiles?.full_name || "Student"}</strong>
-                  <small>{p.courses?.title} · TxID {p.transaction_id}</small>
+                  <small>{p.courses?.title}{p.transaction_id ? ` · TxID ${p.transaction_id}` : ""} · {new Date(p.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small>
                 </div>
                 <strong>{formatPrice(p.amount, p.currency)}</strong>
               </li>

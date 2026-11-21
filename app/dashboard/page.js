@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon, { WhatsAppIcon } from "@/app/_components/icon";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { withDisplay } from "@/lib/courses";
+import { withDisplay, formatPrice } from "@/lib/courses";
 import { latestPayments } from "@/lib/payments";
 import { site } from "@/lib/site";
 
@@ -115,7 +115,7 @@ export default async function DashboardPage({ searchParams }) {
                     )
                   ) : payment?.status === "submitted" ? (
                     <p className="small muted">
-                      We&apos;re checking transaction <strong>{payment.transaction_id}</strong>. Your course unlocks as soon as it&apos;s confirmed.
+                      We&apos;re confirming your payment of <strong>{formatPrice(payment.amount, payment.currency)}</strong>. Your course unlocks as soon as it&apos;s confirmed.
                     </p>
                   ) : (
                     <>
