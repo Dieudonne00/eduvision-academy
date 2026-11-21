@@ -53,6 +53,7 @@ export default async function AdminCoursesPage({ searchParams }) {
                 );
               })}
             </div>
+            <Link href={`/admin/courses/new?folder=${encodeURIComponent(folder.name)}`} className="btn btn-ghost btn-sm folder-add">+ Add a course to {folder.name}</Link>
           </div>
         ))}
       </section>

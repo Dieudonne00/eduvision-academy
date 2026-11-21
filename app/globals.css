@@ -1172,3 +1172,4 @@ select { appearance: auto; }
 .folder-block + .folder-block { margin-top: 26px; }
 .folder-block-title { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; margin: 0 0 .7rem; color: var(--ink); }
 .folder-block-title small { font-weight: 600; color: var(--muted); font-size: .82rem; }
+.folder-add { margin-top: 10px; }

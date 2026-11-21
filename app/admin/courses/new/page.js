@@ -27,7 +27,7 @@ export default async function NewCoursePage({ searchParams }) {
       <Flash saved={flash.saved} error={flash.error} />
 
       <section className="admin-card">
-        <CourseForm folders={folders} />
+        <CourseForm folders={folders} folder={String(flash.folder || "")} />
       </section>
     </>
   );
