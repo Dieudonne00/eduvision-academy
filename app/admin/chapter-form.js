@@ -42,7 +42,7 @@ export default function ChapterForm({ courseId, number, chapter }) {
           <span className="field-label">Audio file</span>
           <FileUpload kind="audio" name="audio_path" folder={courseId}
             defaultValue={chapter?.media?.audio_path || ""} onBusyChange={setUploading} />
-          <small className="hint">MP3 or M4A, up to 50 MB.</small>
+          <small className="hint">MP3 or M4A, up to 200 MB. Big files upload in pieces, with progress shown.</small>
         </div>
       )}
 

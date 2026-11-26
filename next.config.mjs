@@ -8,6 +8,8 @@ const nextConfig = {
     // Course thumbnails uploaded to Supabase Storage
     remotePatterns: [
       { protocol: "https", hostname: "axslztfouboyqpwckfrr.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // Pictures of course intro videos
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
   },
 };

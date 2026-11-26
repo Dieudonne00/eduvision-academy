@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { site } from "@/lib/site";
 import { folderName, folderSlug } from "@/lib/folders";
+import VideoPlayer from "@/app/learn/video-player";
 
 export async function generateMetadata({ params }) {
   const course = await getCourseOutline((await params).slug);
@@ -52,7 +53,11 @@ export default async function CoursePage({ params }) {
           </div>
 
           <aside className="enroll-card">
-            {course.cover_url && (
+            {course.intro_youtube_id ? (
+              <div className="enroll-video">
+                <VideoPlayer youtubeId={course.intro_youtube_id} title={course.title} watermark="EduVision Academy" />
+              </div>
+            ) : course.cover_url && (
               <div className="enroll-thumb">
                 <Image src={course.cover_url} alt="" fill sizes="(max-width: 900px) 100vw, 420px" priority />
               </div>

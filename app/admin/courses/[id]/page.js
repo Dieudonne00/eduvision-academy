@@ -35,7 +35,7 @@ export default async function AdminCoursePage({ params, searchParams }) {
   const supabase = await createClient();
   const { data: course } = await supabase
     .from("courses")
-    .select(`id, slug, title, description, category, cover_url, price, currency, published,
+    .select(`id, slug, title, description, category, cover_url, intro_youtube_id, price, currency, published,
              modules (position, lessons (id, title, kind, position, lesson_media (youtube_id, audio_path)))`)
     .eq("id", id)
     .maybeSingle();

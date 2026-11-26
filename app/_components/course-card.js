@@ -16,6 +16,7 @@ export default function CourseCard({ course, inFolder = false }) {
           : <span className="placeholder-icon"><Icon name={course.icon} size={44} strokeWidth={1.5} /></span>}
         {course.category && !inFolder && <span className="thumb-tag">{course.category}</span>}
         {comingSoon && <span className="soon-tag">Coming soon</span>}
+        {course.intro_youtube_id && <span className="video-tag"><Icon name="play" size={12} /> Video</span>}
       </div>
       <h3><Link href={`/courses/${course.slug}`} className="stretched">{course.title}</Link></h3>
       <p>{course.summary}</p>

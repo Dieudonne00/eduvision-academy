@@ -1173,3 +1173,17 @@ select { appearance: auto; }
 .folder-block-title { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; margin: 0 0 .7rem; color: var(--ink); }
 .folder-block-title small { font-weight: 600; color: var(--muted); font-size: .82rem; }
 .folder-add { margin-top: 10px; }
+
+/* ── Course picture: photo or video ──────────────────────── */
+.cover-switch { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); }
+.cover-switch button { border: 0; background: none; padding: .45rem .95rem; border-radius: 999px; font: inherit; font-weight: 700; font-size: .88rem; color: var(--muted); cursor: pointer; }
+.cover-switch button.active { background: #fff; color: var(--teal); box-shadow: var(--shadow-sm); }
+.cover-video { display: grid; gap: 8px; }
+.cover-video[hidden] { display: none; }
+.video-preview { cursor: default; }
+.play-badge { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgb(12 51 64 / 75%); color: #fff; font-size: 1.3rem; padding-left: 4px; }
+.video-tag { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .65rem; border-radius: 999px; background: rgb(12 51 64 / 82%); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.enroll-video { background: #000; }
+.enroll-video .vp { border-radius: 0; }
+.upload-progress { display: block; height: 6px; margin-top: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.upload-progress span { display: block; height: 100%; background: var(--teal); transition: width .3s ease; }

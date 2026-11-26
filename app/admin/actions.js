@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { parseYouTubeId } from "@/lib/youtube";
+import { parseYouTubeId, youtubeCover } from "@/lib/youtube";
 
 // A course is a list of chapters; each chapter is one video or one audio.
 // (In the database a chapter is a row in `lessons`, all under one `modules` row per course.)
@@ -123,22 +123,31 @@ export async function saveSettings(formData) {
 
 // ── Course ──────────────────────────────────────────────────
 
-function courseFields(formData) {
+// Course details. The picture is either an uploaded photo or a YouTube video
+// (then the video's own picture is the thumbnail and the video plays on the course page).
+async function courseFields(formData) {
   const { price, error } = parsePrice(formData.get("price"));
+  let cover = { cover_url: text(formData, "cover_url") || null, intro_youtube_id: null };
+  let videoError = null;
+  if (text(formData, "cover_mode") === "video") {
+    const id = parseYouTubeId(formData.get("intro_youtube"));
+    if (id) cover = { cover_url: await youtubeCover(id), intro_youtube_id: id };
+    else videoError = "Paste the YouTube link of the course video (e.g. https://youtu.be/…), or choose Photo.";
+  }
   return {
-    error: !text(formData, "title") ? "Give the course a title." : error,
+    error: !text(formData, "title") ? "Give the course a title." : error || videoError,
     fields: {
       title: text(formData, "title"),
       description: text(formData, "description"),
       category: text(formData, "category").replace(/\s+/g, " ") || null,
-      cover_url: text(formData, "cover_url") || null,
+      ...cover,
       price,
     },
   };
 }
 
 export async function createCourse(formData) {
-  const { error: invalid, fields } = courseFields(formData);
+  const { error: invalid, fields } = await courseFields(formData);
   if (invalid) back("/admin/courses/new", { error: invalid });
 
   const supabase = await adminClient();
@@ -171,7 +180,7 @@ export async function createCourse(formData) {
 
 export async function updateCourse(formData) {
   const id = text(formData, "id");
-  const { error: invalid, fields } = courseFields(formData);
+  const { error: invalid, fields } = await courseFields(formData);
   if (invalid) back(`/admin/courses/${id}`, { error: invalid });
 
   const supabase = await adminClient();
