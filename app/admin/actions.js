@@ -139,7 +139,7 @@ async function courseFields(formData) {
     fields: {
       title: text(formData, "title"),
       description: text(formData, "description"),
-      category: text(formData, "category").replace(/\s+/g, " ") || null,
+      category: text(formData, "category").replace(/\s+/g, " "), // empty = "Other courses" folder (the column can't be null)
       ...cover,
       price,
     },
